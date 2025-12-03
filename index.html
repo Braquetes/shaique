@@ -1,0 +1,656 @@
+<!-- Guarda como 'index.html' -->
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHAIQUE Prototipo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --light: #f8fafc;
+            --dark: #1e293b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e6f7ff 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .prototype-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        /* Header Styles */
+        .app-header {
+            background: linear-gradient(90deg, var(--primary), #3b82f6);
+            color: white;
+            padding: 24px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 16px 32px;
+            background: var(--light);
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 32px;
+        }
+
+        /* Search and Filters */
+        .search-section {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px 20px 14px 50px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 12px 24px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary);
+            background: #f0f7ff;
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Stats Cards */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f1f5f9;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Table Styles */
+        .table-container {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            margin-top: 24px;
+        }
+
+        .table-header {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            background: #f8fafc;
+            padding: 20px;
+            font-weight: 600;
+            color: var(--dark);
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .table-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            padding: 20px;
+            border-bottom: 1px solid #f1f5f9;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .table-row:hover {
+            background: #f8fafc;
+        }
+
+        .municipio-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #10b981;
+        }
+
+        .status-indicator.partial {
+            background: #f59e0b;
+        }
+
+        .status-indicator.none {
+            background: #ef4444;
+        }
+
+        .status-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+        }
+
+        .status-dot.complete {
+            background: #10b981;
+            color: white;
+        }
+
+        .status-dot.partial {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .status-dot.none {
+            background: #ef4444;
+            color: white;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: none;
+            background: #f1f5f9;
+            color: #64748b;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .action-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        .app-footer {
+            padding: 24px 32px;
+            background: var(--light);
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+
+            .table-header,
+            .table-row {
+                grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 20px;
+            }
+
+            .table-header,
+            .table-row {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .municipio-cell {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="prototype-container fade-in">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fas fa-city"></i>
+                <span>SHAIQUE 2.0</span>
+            </div>
+            <div class="user-menu">
+                <span>Administrador</span>
+                <div class="action-btn">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="#">Inicio</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>Municipios de Oaxaca</span>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <h1 style="margin-bottom: 24px; color: var(--dark);">Municipios de Oaxaca</h1>
+
+            <!-- Search Section -->
+            <div class="search-section">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" placeholder="🔍 Buscar municipio por nombre, región o RFC...">
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active">
+                        <i class="fas fa-layer-group"></i>
+                        Todas las regiones
+                    </button>
+                    <button class="filter-btn">
+                        <i class="fas fa-filter"></i>
+                        Filtros avanzados
+                    </button>
+                    <button class="filter-btn">
+                        <i class="fas fa-download"></i>
+                        Exportar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-value">570</div>
+                    <div class="stat-label">
+                        <i class="fas fa-map-marker-alt" style="color: var(--primary);"></i>
+                        Municipios totales
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">428</div>
+                    <div class="stat-label">
+                        <i class="fas fa-check-circle" style="color: var(--secondary);"></i>
+                        Completos al 100%
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">8</div>
+                    <div class="stat-label">
+                        <i class="fas fa-globe-americas" style="color: var(--warning);"></i>
+                        Regiones
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">94%</div>
+                    <div class="stat-label">
+                        <i class="fas fa-chart-line" style="color: var(--danger);"></i>
+                        Avance general
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="table-container">
+                <div class="table-header">
+                    <div>MUNICIPIO</div>
+                    <div>REGIÓN</div>
+                    <div>RFC</div>
+                    <div>ESTADO</div>
+                    <div>ACCIONES</div>
+                </div>
+
+                <!-- Row 1 -->
+                <div class="table-row">
+                    <div class="municipio-cell">
+                        <div class="status-indicator"></div>
+                        <div>
+                            <strong>ABEJONES</strong>
+                            <div style="font-size: 12px; color: #64748b;">Sierra Norte</div>
+                        </div>
+                    </div>
+                    <div>Sierra Norte</div>
+                    <div>MAC850101QH0</div>
+                    <div>
+                        <div class="status-dots">
+                            <div class="status-dot complete" title="Autoridad Municipal completa">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="status-dot complete" title="Comité DIF completo">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="status-dot partial" title="Representante Legal parcial">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="action-btn" title="Autoridad Municipal">
+                            <i class="fas fa-user-tie"></i>
+                        </button>
+                        <button class="action-btn" title="Comité DIF">
+                            <i class="fas fa-users"></i>
+                        </button>
+                        <button class="action-btn" title="Representante Legal">
+                            <i class="fas fa-balance-scale"></i>
+                        </button>
+                        <button class="action-btn" title="Información">
+                            <i class="fas fa-info-circle"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="table-row">
+                    <div class="municipio-cell">
+                        <div class="status-indicator"></div>
+                        <div>
+                            <strong>ACATLÁN DE PÉREZ FIGUEROA</strong>
+                            <div style="font-size: 12px; color: #64748b;">Cañada</div>
+                        </div>
+                    </div>
+                    <div>Cañada</div>
+                    <div>MAP850101RHP</div>
+                    <div>
+                        <div class="status-dots">
+                            <div class="status-dot complete">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="status-dot complete">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="status-dot complete">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="action-btn">
+                            <i class="fas fa-user-tie"></i>
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-users"></i>
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-balance-scale"></i>
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-info-circle"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Row 3 -->
+                <div class="table-row">
+                    <div class="municipio-cell">
+                        <div class="status-indicator none"></div>
+                        <div>
+                            <strong>ASUNCIÓN CACALOTEPEC</strong>
+                            <div style="font-size: 12px; color: #64748b;">Mixteca</div>
+                        </div>
+                    </div>
+                    <div>Mixteca</div>
+                    <div>MAC850101NY7</div>
+                    <div>
+                        <div class="status-dots">
+                            <div class="status-dot none">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="status-dot none">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="status-dot none">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="action-btn">
+                            <i class="fas fa-user-tie"></i>
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-users"></i>
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-balance-scale"></i>
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-info-circle"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Legend -->
+            <div
+                style="margin-top: 24px; padding: 16px; background: #f8fafc; border-radius: 10px; font-size: 14px; color: #64748b;">
+                <strong>Leyenda:</strong>
+                <span style="margin-left: 16px;"><i class="fas fa-user-tie" style="color: #10b981;"></i> Autoridad
+                    Municipal</span>
+                <span style="margin-left: 16px;"><i class="fas fa-users" style="color: #10b981;"></i> Comité DIF</span>
+                <span style="margin-left: 16px;"><i class="fas fa-balance-scale" style="color: #10b981;"></i>
+                    Representante Legal</span>
+                <span style="margin-left: 16px;">
+                    <div class="status-dot complete" style="display: inline-flex; width: 14px; height: 14px;"></div>
+                    Completo
+                </span>
+                <span style="margin-left: 16px;">
+                    <div class="status-dot partial" style="display: inline-flex; width: 14px; height: 14px;"></div>
+                    Parcial
+                </span>
+                <span style="margin-left: 16px;">
+                    <div class="status-dot none" style="display: inline-flex; width: 14px; height: 14px;"></div> Sin
+                    registro
+                </span>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Sistema SHAIQUE 2.0 - Propuesta de rediseño | 570 municipios de Oaxaca | 8 regiones</p>
+            <p style="margin-top: 8px; font-size: 12px;">Esta es una maqueta interactiva para presentación</p>
+        </footer>
+    </div>
+
+    <script>
+        // Interactive functionality
+        document.addEventListener('DOMContentLoaded', function () {
+            // Filter buttons
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Action buttons
+            const actionButtons = document.querySelectorAll('.action-btn');
+            actionButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    const icons = ['👥 Autoridad Municipal', '👨‍👩‍👧‍👦 Comité DIF', '⚖️ Representante Legal', 'ℹ️ Información'];
+                    const index = Array.from(this.parentElement.children).indexOf(this);
+                    alert(`Acción: ${icons[index] || 'Acción seleccionada'}`);
+                });
+            });
+
+            // Search functionality
+            const searchInput = document.querySelector('.search-box input');
+            searchInput.addEventListener('input', function (e) {
+                const searchTerm = e.target.value.toLowerCase();
+                const rows = document.querySelectorAll('.table-row');
+
+                rows.forEach(row => {
+                    const text = row.textContent.toLowerCase();
+                    if (text.includes(searchTerm)) {
+                        row.style.display = 'grid';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            });
+
+            // Add fade-in animation to elements
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            });
+
+            document.querySelectorAll('.stat-card, .table-row').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+
+</html>
